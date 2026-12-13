@@ -4,7 +4,7 @@ A standalone, dependency-free directory project combining:
 
 - **~420 whisky distilleries** — Scotland 269, Japan 134, Korea 6, Taiwan 11, including closed Scottish distilleries
 - **~260 independent bottlers** across 25 countries
-- Type-to-search, country/region/status filters, sorting, and Whiskybase-style profiles
+- Type-to-search, country/region/status filters, sorting, and distillery profiles
 - Interactive distillery pin map (OpenStreetMap tiles): drag to pan, scroll/pinch/buttons to zoom, country jump buttons, and tappable pins that open each profile — 380 verified pins + 40 orange approximate pins. Pins stay a constant size and move exactly with the map, and they follow the search/filters
 - Springbank, Longrow, and Hazelburn as separate entries; Kilkerran and Glengyle as separate entries
 - Independent bottlers including Signatory Vintage, Whisky AGE, and WhiskyIB
