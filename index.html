@@ -7,9 +7,6 @@
 <meta name="description" content="A searchable directory of 420 whisky distilleries in Scotland, Japan, Korea and Taiwan, plus 260 independent bottlers worldwide. One static, non-commercial educational project." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%239a6414'/%3E%3Cpath d='M35 18h30l-4 22c6 4 9 10 9 17a20 20 0 1 1-40 0c0-7 3-13 9-17z' fill='%23fff8ea'/%3E%3C/svg%3E" />
 <title>Whisky Distilleries and Bottlers</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
 <style>
 :root{
   color-scheme:light dark;
@@ -29,7 +26,7 @@
 html{scroll-behavior:smooth}
 body{
   margin:0; background:var(--bg); color:var(--text);
-  font-family:"Noto Sans TC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
   line-height:1.55; padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
 }
 button,input,select{font:inherit;color:inherit}
@@ -40,13 +37,14 @@ a{color:var(--accent)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px 64px}
 header.hero{padding:42px 0 10px}
 .kicker{color:var(--accent);font-weight:700;font-size:.86rem;letter-spacing:.02em;margin:0 0 8px}
-h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;line-height:1.08}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;line-height:1.08}
 h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:700;margin:0 0 12px}
 h1 .amp{color:var(--accent);font-style:italic}
+.agenote{color:var(--dim);font-size:.92rem;margin:10px 0 0}
 .lede{max-width:760px;font-size:1.08rem;color:var(--dim);margin:0 0 24px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 26px}
 .stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px}
-.stat b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:2.2rem;line-height:1;color:var(--accent)}
+.stat b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:2.2rem;line-height:1;color:var(--accent)}
 .stat span{color:var(--dim);font-size:.9rem}
 .tabs{position:sticky;top:0;z-index:30;display:flex;gap:8px;flex-wrap:wrap;padding:12px 0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
 .tab{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:10px 20px;font-weight:700;min-height:44px}
@@ -91,7 +89,7 @@ select{padding:10px 14px;border:1px solid var(--border);border-radius:999px;back
 .rowcard{text-align:left;width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;display:block}
 .rowcard:hover{border-color:var(--accent-bright)}
 .rowtop{display:flex;align-items:flex-start;gap:10px}
-.rowname{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.55rem;font-weight:700;line-height:1.1;flex:1}
+.rowname{font-family:Georgia,"Times New Roman",serif;font-size:1.55rem;font-weight:700;line-height:1.1;flex:1}
 .pill{flex:none;font-size:.78rem;font-weight:700;border:1px solid var(--border);border-radius:999px;padding:3px 10px;color:var(--dim)}
 .pill.operating,.pill.active{color:var(--good);border-color:currentColor}
 .pill.closed{color:var(--danger);border-color:currentColor}
@@ -146,6 +144,7 @@ footer{border-top:1px solid var(--border);margin-top:44px;padding-top:20px;color
     <p class="kicker">Scotland · Japan · Korea · Taiwan — and independent bottlers worldwide</p>
     <h1>Whisky Distilleries <span class="amp">&amp;</span> Bottlers</h1>
     <p class="lede">One searchable directory combining the distilleries page and the independent bottlers page: Distillery profiles by country, a zoomable pin map, and profiles for the independent bottlers behind so many single-cask releases.</p>
+    <p class="agenote">For adults of legal drinking age in their country. Educational and informational use only — please drink responsibly.</p>
     <div class="stats" id="stats"></div>
   </header>
 
@@ -247,7 +246,14 @@ footer{border-top:1px solid var(--border);margin-top:44px;padding-top:20px;color
     <p>The information on this website was compiled from publicly available sources and is provided “as is”, without warranties of any kind. It may be incomplete, outdated, or contain errors, and some map pins are approximate where labelled as such. Please verify important details with official sources before relying on them. Links to external websites are provided for convenience only; this project is not responsible for their content.</p>
     <p>This website does not sell alcohol or encourage its consumption. Please drink responsibly, only if you are of legal drinking age in your country, and never drink and drive.</p>
     <p>If you are a rights holder and believe anything here is inaccurate or infringes your rights, please get in touch via the <a href="https://github.com/Kavalan-Whisky/whisky-map" target="_blank" rel="noopener">GitHub repository</a> and it will be corrected or removed.</p>
-    <p>Whisky Distilleries &amp; Bottlers — a static directory project. Map: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>. Unverified facts are shown as a dash rather than guessed.</p>
+    <h2>Sources &amp; attribution</h2>
+    <p>Distillery and bottler facts were compiled on 13 December 2026 from publicly available sources, including Wikipedia's distillery lists, <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>, <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, Japan Whisky Press and jpwhisky.net's census, Whiskybase country and bottler indexes, The Whisky Exchange, ScotchWhisky.com's independent-bottlers directory, and official distillery and bottler websites. Japan has 130+ licensed whisky makers and no single agreed census, so counts vary by source.</p>
+    <p>Where text is adapted from Wikipedia, it is available under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-ShareAlike 4.0</a> licence; Wikidata data is released under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>; map data and tiles are © OpenStreetMap contributors, available under the <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">Open Database License</a>. All other names, trademarks, and external content belong to their respective owners.</p>
+    <h2>Privacy</h2>
+    <p>This website has no accounts, no cookies, no analytics, and no advertising or tracking, and it does not collect personal data. It is hosted on GitHub Pages and loads map tiles from OpenStreetMap, so GitHub and OpenStreetMap may receive your IP address and standard request information when you visit, under their own privacy policies. External links lead to third-party websites with their own privacy practices.</p>
+    <h2>Licence</h2>
+    <p>The MIT licence in the repository covers this project's own code and original content only. It does not grant any rights to third-party data, text, names, or trademarks, which remain subject to their owners' rights and the source licences above.</p>
+    <p>Whisky Distilleries &amp; Bottlers — a static directory project. Map: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>. Unverified facts are shown as a dash rather than guessed. Last updated: 13 December 2026.</p>
   </footer>
 </div>
 
