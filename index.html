@@ -116,6 +116,7 @@ footer p{max-width:900px;margin:0 0 10px}
 .fact dd{margin:3px 0 0;font-weight:600;overflow-wrap:anywhere}
 .fact dd.missing{color:var(--dim);font-weight:400}
 .desc{margin:18px 0 0}
+.reportline{margin:16px 0 0;font-size:.92rem;color:var(--dim)}
 .linkrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:11px 18px;min-height:44px;font-weight:700;text-decoration:none}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
@@ -245,7 +246,9 @@ footer{border-top:1px solid var(--border);margin-top:44px;padding-top:20px;color
     <p>This website is not affiliated with, sponsored by, or endorsed by any distillery, independent bottler, brand, or company named on it. All trademarks, brand names, and logos are the property of their respective owners and are used here for identification and reference only.</p>
     <p>The information on this website was compiled from publicly available sources and is provided “as is”, without warranties of any kind. It may be incomplete, outdated, or contain errors, and some map pins are approximate where labelled as such. Please verify important details with official sources before relying on them. Links to external websites are provided for convenience only; this project is not responsible for their content.</p>
     <p>This website does not sell alcohol or encourage its consumption. Please drink responsibly, only if you are of legal drinking age in your country, and never drink and drive.</p>
-    <p>If you are a rights holder and believe anything here is inaccurate or infringes your rights, please get in touch via the <a href="https://github.com/Kavalan-Whisky/whisky-map" target="_blank" rel="noopener">GitHub repository</a> and it will be corrected or removed.</p>
+    <p>If you are a rights holder and believe anything here is inaccurate or infringes your rights, please <a href="https://github.com/Kavalan-Whisky/whisky-map/issues/new" target="_blank" rel="noopener">open an issue on GitHub</a> — see “Corrections &amp; takedown requests” below.</p>
+    <h2>Corrections &amp; takedown requests</h2>
+    <p>Spotted an error, or are you a rights holder asking for content to be corrected or removed? Please <a href="https://github.com/Kavalan-Whisky/whisky-map/issues/new?title=Correction%20or%20takedown%20request&amp;body=Profile%20/%20page%3A%0AWhat%20is%20wrong%3A%0ACorrect%20information%20%28with%20a%20source%20link%20if%20possible%29%3A%0AIf%20this%20is%20a%20rights-holder%20request%2C%20which%20right%20and%20which%20content%3A%0A" target="_blank" rel="noopener">open an issue on GitHub</a> (a free GitHub account is required) and include the profile or page concerned, what is wrong, and — for corrections — the correct information with a source link if possible; for takedown requests, which right you hold and which content it covers. Verified errors will be corrected and infringing content removed as promptly as possible. Issues are public, so please do not post personal information in them. Each distillery and bottler profile also has a “Report an error” link that pre-fills the issue for you.</p>
     <h2>Sources &amp; attribution</h2>
     <p>Distillery and bottler facts were compiled on 13 December 2026 from publicly available sources, including Wikipedia's distillery lists, <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>, <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, Japan Whisky Press and jpwhisky.net's census, Whiskybase country and bottler indexes, The Whisky Exchange, ScotchWhisky.com's independent-bottlers directory, and official distillery and bottler websites. Japan has 130+ licensed whisky makers and no single agreed census, so counts vary by source.</p>
     <p>Where text is adapted from Wikipedia, it is available under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-ShareAlike 4.0</a> licence; Wikidata data is released under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>; map data and tiles are © OpenStreetMap contributors, available under the <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="noopener">Open Database License</a>. All other names, trademarks, and external content belong to their respective owners.</p>
@@ -439,6 +442,14 @@ function renderDistilleries() {
       items.map(distilleryCard).join("") + "</div>";
   }).join("");
 }
+function reportLine(name, kind) {
+  var title = "Correction: " + name + " (" + kind + ")";
+  var body = "Profile: " + name + " (" + kind + ")\nWhat is wrong:\nCorrect information (with a source link if possible):\n";
+  var url = "https://github.com/Kavalan-Whisky/whisky-map/issues/new?title=" +
+    encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
+  return '<p class="reportline">Something wrong here? <a href="' + url +
+    '" target="_blank" rel="noopener">Report an error with this profile</a> (GitHub account required).</p>';
+}
 function openDistillery(key) {
   var d = DISTILLERIES.find(function (x) { return x.country + "|" + x.name === key; });
   if (!d) return;
@@ -468,7 +479,8 @@ function openDistillery(key) {
     fact("Also known as / brands", d.aliases) +
     "</dl>" +
     (d.description ? '<p class="desc">' + esc(d.description) + "</p>" : "") +
-    '<div class="linkrow">' + links + "</div>"
+    '<div class="linkrow">' + links + "</div>" +
+    reportLine(d.name, "distillery")
   );
 }
 document.getElementById("d-countries").addEventListener("click", function (e) {
@@ -804,7 +816,8 @@ function openBottler(key) {
     fact("Focus", b.focus) + fact("Also known as", b.aliases) +
     "</dl>" +
     (b.description ? '<p class="desc">' + esc(b.description) + "</p>" : "") +
-    links
+    links +
+    reportLine(b.name, "independent bottler")
   );
 }
 document.getElementById("b-countries").addEventListener("click", function (e) {
