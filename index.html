@@ -78,6 +78,7 @@ select{padding:10px 14px;border:1px solid var(--border);border-radius:999px;back
 .mappinlayer{pointer-events:none}
 .mappin{position:absolute;width:13px;height:13px;min-height:0;padding:0;border:2px solid #fff;border-radius:50%;background:radial-gradient(circle at center,#fff 0 2px,#c0392b 2.5px);box-shadow:0 1px 4px rgba(0,0,0,.45);transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer}
 .mappin.approx{background:radial-gradient(circle at center,#fff 0 2px,#d97706 2.5px)}
+.mappin::before{content:"";position:absolute;inset:-8px;border-radius:50%}
 .mappin:hover,.mappin:focus-visible{width:19px;height:19px;z-index:5}
 .mapattrib{position:absolute;right:0;bottom:0;z-index:6;background:rgba(255,255,255,.82);color:#444;font-size:.68rem;line-height:1.4;padding:1px 6px;border-radius:6px 0 0 0}
 .mapattrib a{color:#444}
@@ -214,7 +215,7 @@ footer{border-top:1px solid var(--border);margin-top:44px;padding-top:20px;color
       <div class="mapview" id="mapview">
         <div class="maptilelayer" id="maptiles" aria-hidden="true"></div>
         <div class="mappinlayer" id="mappins"></div>
-        <div class="mapattrib"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a></div>
+        <div class="mapattrib"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></div>
       </div>
       <p class="mapnote" id="mapnote"></p>
     </div>
@@ -303,7 +304,7 @@ footer{border-top:1px solid var(--border);margin-top:44px;padding-top:20px;color
             <li>Turn on the website: <b>Settings → Pages → Build and deployment → Deploy from a branch</b>, choose <code>main</code> and <code>/ (root)</code>, then Save.</li>
             <li>After a minute or two your site is live at <code>https://&lt;your-username&gt;.github.io/whisky-distilleries-and-bottlers/</code></li>
           </ol>
-          <p>Pick a licence in the repository if you want others to reuse the code and data — GitHub offers to add one when you create the repo. Map tiles credit OpenStreetMap contributors and CARTO; keep that credit line with it.</p>
+          <p>Pick a licence in the repository if you want others to reuse the code and data — GitHub offers to add one when you create the repo. Map tiles credit OpenStreetMap contributors; keep that credit line with it.</p>
         </div>
         <div class="card">
           <h2>About the data</h2>
@@ -315,7 +316,7 @@ footer{border-top:1px solid var(--border);margin-top:44px;padding-top:20px;color
   </section>
 
   <footer>
-    <p>Whisky Distilleries &amp; Bottlers — a static directory project. Map: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>. Unverified facts are shown as a dash rather than guessed.</p>
+    <p>Whisky Distilleries &amp; Bottlers — a static directory project. Map: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>. Unverified facts are shown as a dash rather than guessed.</p>
   </footer>
 </div>
 
@@ -363,7 +364,7 @@ document.getElementById("mapnote").innerHTML =
   "All " + DISTILLERIES.length + " distilleries are pinned: " + (DISTILLERIES.length - approxCount) +
   " verified site pins plus " + approxCount + " town/area pins, always labelled <b>≈ approximate pin</b> in the list and profile. " +
   "Drag to pan, use + / −, scroll or pinch to zoom, jump straight to a country, or tap a pin for its profile. " +
-  'Orange pins are the ≈ approximate ones. Map tiles: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>.';
+  'Orange pins are the ≈ approximate ones. Map tiles: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>.';
 document.getElementById("about-data").innerHTML =
   "<b>" + DISTILLERIES.length + " distilleries</b> — " +
   D_COUNTRIES.map(function (c) { return c + " " + dCounts[c]; }).join(", ") +
@@ -563,7 +564,7 @@ document.getElementById("d-list").addEventListener("click", function (e) {
 });
 
 /* ---------- interactive tile map ----------
-   Real Web-Mercator map: CARTO/OSM tiles underneath, one DOM pin per
+   Real Web-Mercator map: OpenStreetMap tiles underneath, one DOM pin per
    distillery plotted from its lat/lng. Pins are repositioned on every
    pan/zoom, so they move exactly with the map and stay a constant size. */
 var mapview = document.getElementById("mapview");
@@ -635,7 +636,6 @@ function renderMap() {
   var y0 = Math.floor(tTop / 256), y1 = Math.floor((tTop + h / tScale) / 256);
   var maxTile = Math.pow(2, tz);
   var wanted = {};
-  var retina = window.devicePixelRatio > 1 ? "@2x" : "";
   for (var tx = x0; tx <= x1; tx++) {
     for (var ty = y0; ty <= y1; ty++) {
       if (ty < 0 || ty >= maxTile) continue;
@@ -647,8 +647,7 @@ function renderMap() {
         img = document.createElement("img");
         img.alt = "";
         img.draggable = false;
-        img.src = "https://" + "abcd"[(wx + ty) % 4] + ".basemaps.cartocdn.com/light_all/" +
-          tz + "/" + wx + "/" + ty + retina + ".png";
+        img.src = "https://tile.openstreetmap.org/" + tz + "/" + wx + "/" + ty + ".png";
         tileEls[key] = img;
         maptiles.appendChild(img);
       }
@@ -965,7 +964,7 @@ function readmeText() {
     "",
     "## Data sources",
     "",
-    "Compiled 13 December 2026 from Wikipedia's Scotland distillery lists, Wikidata, OpenStreetMap, Japan Whisky Press and jpwhisky.net's census, Whiskybase country/bottler indexes, The Whisky Exchange, ScotchWhisky.com's independent-bottlers directory, and official bottler pages. Japan has 130+ licensed whisky makers and no single agreed census, so counts vary by source. Map tiles: © OpenStreetMap contributors (https://www.openstreetmap.org/copyright) © CARTO (https://carto.com/attributions) — keep that credit with the image.",
+    "Compiled 13 December 2026 from Wikipedia's Scotland distillery lists, Wikidata, OpenStreetMap, Japan Whisky Press and jpwhisky.net's census, Whiskybase country/bottler indexes, The Whisky Exchange, ScotchWhisky.com's independent-bottlers directory, and official bottler pages. Japan has 130+ licensed whisky makers and no single agreed census, so counts vary by source. Map tiles: © OpenStreetMap contributors (https://www.openstreetmap.org/copyright) — keep that credit with the image.",
     ""
   ].join("\n");
 }
